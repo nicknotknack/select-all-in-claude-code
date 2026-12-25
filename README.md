@@ -12,6 +12,47 @@ That's it. Your agent does the rest.
 
 <img src="https://raw.githubusercontent.com/nicknotknack/select-all-in-claude-code/media/demo.gif" width="640" alt="Pressing Cmd+A in Claude Code selects the whole prompt, then typing replaces it">
 
+### Manual install
+
+Needs macOS and Claude Code 2.1.358 or later.
+
+**1.** Install the plugin:
+
+```sh
+claude plugin marketplace add nicknotknack/select-all-in-claude-code
+claude plugin install select-all@select-all
+```
+
+**2.** Add the keys to `~/.claude/keybindings.json`. If you already have the file, merge them in:
+
+```json
+{
+  "bindings": [
+    {
+      "context": "Chat",
+      "bindings": {
+        "cmd+a": "command:selall",
+        "cmd+c": "command:selcopy",
+        "cmd+x": "command:selcut"
+      }
+    }
+  ]
+}
+```
+
+**3.** Add this to your Ghostty config:
+
+```
+keybind = super+a=unbind
+keybind = super+key_a=unbind
+keybind = performable:super+c=copy_to_clipboard:mixed
+keybind = performable:super+key_c=copy_to_clipboard:mixed
+```
+
+**4.** Reload Ghostty with `Cmd+Shift+,` and restart Claude Code.
+
+Other terminals, non-Latin layouts and config paths are in [INSTALL.md](INSTALL.md).
+
 **Cmd+A not working in Claude Code?** You typed 20 lines, you want to copy or delete them, and Command+A selects your whole terminal instead. Pain.
 
 This plugin fixes it. Cmd+A selects your prompt. Just your prompt.
