@@ -34,6 +34,7 @@ That's it. Your agent does the rest.
 - Cmd+A stops selecting the whole terminal screen. That's the trade.
 - `[Pasted text #1]` copies as that label, not the text inside it.
 - One small file. No dependencies. Nothing leaves your computer.
+- The installer may warn that a hook "may rewrite every tool call". Claude Code says that when it can't check a plugin's code by itself. This one never touches tool calls: [read it](hooks/register.ts).
 
 ## Uninstall
 
