@@ -9,7 +9,6 @@
   "homepage": "https://github.com/nicknotknack/select-all-in-claude-code",
   "repository": "https://github.com/nicknotknack/select-all-in-claude-code",
   "license": "MIT",
-  "icon": "./.claude-plugin/icon.png",
   "keywords": [
     "select-all",
     "select-all-prompt",
