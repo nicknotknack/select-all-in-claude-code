@@ -5,44 +5,10 @@
 Paste this into Claude Code:
 
 ```
-Install https://github.com/nicknotknack/select-all-in-claude-code for me. Follow INSTALL.md in that repo.
+Install https://github.com/nicknotknack/select-all-in-claude-code
 ```
 
-That's it. Your agent does the rest.
-
-<img src="https://raw.githubusercontent.com/nicknotknack/select-all-in-claude-code/media/demo.gif" width="640" alt="Pressing Cmd+A in Claude Code selects the whole prompt, then typing replaces it">
-
-### Manual install
-
-No agent, just your terminal. Needs macOS 15+, Ghostty and Claude Code 2.1.358 or later.
-
-**1. Plugin**
-
-```sh
-claude plugin marketplace add nicknotknack/select-all-in-claude-code
-claude plugin install select-all@select-all
-```
-
-**2. Keys** (keeps your other shortcuts, saves a backup next to the file)
-
-```sh
-f=~/.claude/keybindings.json
-[ -s "$f" ] && cp "$f" "$f.bak" || echo '{"bindings":[]}' > "$f"
-jq '.bindings |= (map(select(.context != "Chat")) + [{context: "Chat", bindings: ((map(select(.context == "Chat").bindings) | add // {}) + {"cmd+a": "command:selall", "cmd+c": "command:selcopy", "cmd+x": "command:selcut"})}])' "$f" > "$f.tmp" && cat "$f.tmp" > "$f"; rm -f "$f.tmp"
-```
-
-**3. Ghostty** (lets Cmd+A through to Claude Code)
-
-```sh
-d="$HOME/Library/Application Support/com.mitchellh.ghostty"
-for g in "$d/config.ghostty" "$d/config" ~/.config/ghostty/config.ghostty ~/.config/ghostty/config; do [ -f "$g" ] && break; done
-mkdir -p "$(dirname "$g")"; [ -f "$g" ] && cp "$g" "$g.bak"
-printf '\nkeybind = %s' super+a=unbind super+key_a=unbind performable:super+c=copy_to_clipboard:mixed performable:super+key_c=copy_to_clipboard:mixed >> "$g"; echo >> "$g"
-```
-
-**4.** Press `Cmd+Shift+,` in Ghostty and restart Claude Code. Done.
-
-Other terminals and non-Latin layouts: [INSTALL.md](INSTALL.md).
+<img src="https://raw.githubusercontent.com/nicknotknack/select-all-in-claude-code/media/demo.gif" width="640" alt="Pressing Cmd+A in Claude Code selects the whole prompt, then Backspace deletes it">
 
 **Cmd+A not working in Claude Code?** You typed 20 lines, you want to copy or delete them, and Command+A selects your whole terminal instead. Pain.
 
@@ -84,6 +50,38 @@ It should, but nobody has tested it yet. Tried it? Open an issue and tell us.
 
 **What does it install?**
 One small file. No dependencies. Nothing leaves your computer.
+
+## Manual install
+
+No agent, just your terminal. Needs macOS 15+, Ghostty and Claude Code 2.1.358 or later.
+
+**1. Plugin**
+
+```sh
+claude plugin marketplace add nicknotknack/select-all-in-claude-code
+claude plugin install select-all@select-all
+```
+
+**2. Keys** (keeps your other shortcuts, saves a backup next to the file)
+
+```sh
+f=~/.claude/keybindings.json
+[ -s "$f" ] && cp "$f" "$f.bak" || echo '{"bindings":[]}' > "$f"
+jq '.bindings |= (map(select(.context != "Chat")) + [{context: "Chat", bindings: ((map(select(.context == "Chat").bindings) | add // {}) + {"cmd+a": "command:selall", "cmd+c": "command:selcopy", "cmd+x": "command:selcut"})}])' "$f" > "$f.tmp" && cat "$f.tmp" > "$f"; rm -f "$f.tmp"
+```
+
+**3. Ghostty** (lets Cmd+A through to Claude Code)
+
+```sh
+d="$HOME/Library/Application Support/com.mitchellh.ghostty"
+for g in "$d/config.ghostty" "$d/config" ~/.config/ghostty/config.ghostty ~/.config/ghostty/config; do [ -f "$g" ] && break; done
+mkdir -p "$(dirname "$g")"; [ -f "$g" ] && cp "$g" "$g.bak"
+printf '\nkeybind = %s' super+a=unbind super+key_a=unbind performable:super+c=copy_to_clipboard:mixed performable:super+key_c=copy_to_clipboard:mixed >> "$g"; echo >> "$g"
+```
+
+**4.** Press `Cmd+Shift+,` in Ghostty and restart Claude Code. Done.
+
+Other terminals and non-Latin layouts: [INSTALL.md](INSTALL.md). AI agents: follow that file, not this section.
 
 ## Contributing
 
