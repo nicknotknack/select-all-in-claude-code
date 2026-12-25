@@ -40,7 +40,7 @@ In Claude Code, Ctrl+A jumps to the start of the line. This plugin leaves it alo
 No. That's the trade.
 
 **Does it copy pasted blocks like `[Pasted text #1]`?**
-Only the label, not the text inside.
+Yes, on a Mac: `Cmd+A`, `Cmd+C` copies the text inside, not the label. Images stay as `[Image #1]`. Blocks pasted before a plugin reload or brought back from history are copied as labels.
 
 **Does it copy links from Claude's replies?**
 Yes. Select a reply with the mouse and press Cmd+C: links are copied as Markdown, `[name](address)`, not just the name. Links inside tables may be copied without the address.

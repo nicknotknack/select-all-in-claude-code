@@ -41,18 +41,41 @@ async function clear($: Engine) {
   await $.prompt.fill({ text: '', mode: 'replace' })
 }
 
-const LINK = /\[([^\]]+)\]\(((?:[^()\s]|\([^()\s]*\))+)\)/g
+// A big paste shows up in the draft only as a label. The text itself is still on
+// the clipboard at that moment, so it is kept here, by label, for Cmd+C.
+const LABEL = /\[Pasted text #\d+(?: \+(\d+) lines?)?\]/g
+const pasted = new Map<string, string>()
+
+async function remember($: Engine, draft: string) {
+  const fresh = [...draft.matchAll(LABEL)].filter(m => !pasted.has(m[0]))
+  const [first] = fresh
+  if (!first || fresh.length > 1) return
+  const [label, lines = '0'] = first
+  try {
+    const { stdout, isStdoutTruncated } = await $.process.run(['pbpaste'], { env: { LC_ALL: 'en_US.UTF-8' } })
+    const text = stdout.replace(/\r\n?/g, '\n')
+    // Another line count, or a short line, means the clipboard holds something else.
+    if (lines === '0' && text.length < 200) return
+    if (!isStdoutTruncated && text.split('\n').length - 1 === Number(lines)) pasted.set(label, text)
+  } catch {
+    // No pbpaste here: the label is copied, as before.
+  }
+}
+
+// Inline code, bold marks, or a link: what the screen shows without its Markdown.
+const MARKS = /`([^`]+)`|\*\*|\[([^\]]+)\]\(((?:[^()\s]|\([^()\s]*\))+)\)/g
 const BULLET = /^(?:[⏺●•◦▎-]|\w{1,3}\.)\s+/
 
 // One line of a reply as the screen shows it, and where its links sit in it.
 function show(line: string) {
   const links: { start: number; end: number; url: string }[] = []
   let shift = 0
-  const text = line.replace(/\*\*|`/g, '').replace(LINK, (all: string, label: string, url: string, at: number) => {
+  const text = line.replace(MARKS, (all: string, code: string, name: string, url: string, at: number) => {
+    const shown = code ?? name?.replace(/\*\*|`/g, '') ?? ''
     const start = at - shift
-    shift += all.length - label.length
-    if (label !== url) links.push({ start, end: start + label.length, url })
-    return label
+    shift += all.length - shown.length
+    if (url && shown !== url) links.push({ start, end: start + shown.length, url })
+    return shown
   })
   return { text, links }
 }
@@ -88,13 +111,13 @@ async function withLinks($: Engine, text: string) {
 async function copy($: Engine) {
   const isDraft = selected !== ''
   const mouse = isDraft ? undefined : await $.ui.selection()
-  let text = isDraft ? selected : (mouse?.text ?? '')
+  let text = isDraft ? selected.replace(LABEL, label => pasted.get(label) ?? label) : (mouse?.text ?? '')
   if (!text) return false
   // Tool output is copied as is: a file name there is not a link.
   if (!isDraft && !mouse?.requestId?.startsWith('toolu_')) text = await withLinks($, text)
   const { isCopied } = await $.ui.copy({ text })
   if (!isCopied) $.ui.toast('Could not copy')
-  else if (isDraft && text.includes('[Pasted text #'))
+  else if (isDraft && selected.match(LABEL)?.some(label => !pasted.has(label)))
     $.ui.toast('Copied, but without what is inside [Pasted text]')
   else $.ui.toast('Copied')
   return isCopied
@@ -161,6 +184,9 @@ export const register: Register = on => {
       removed = was
       await $.prompt.fill({ text: e.text.slice(was.length), mode: 'replace' })
     } else if (e.text !== was) selected = ''
+    // Numbers start over in a new chat, and history brings back other pastes.
+    if (e.origin.kind === 'clear' || e.origin.kind === 'history') pasted.clear()
+    else if (e.origin.kind === 'engine') await remember($, e.text)
     return next(e)
   })
 
