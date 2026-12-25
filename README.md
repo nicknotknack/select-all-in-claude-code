@@ -1,11 +1,5 @@
 # Select all in Claude Code (Cmd+A for your prompt)
 
-**Cmd+A not working in Claude Code?** You typed 20 lines, you want to copy or delete them, and Command+A selects your whole terminal instead. Pain.
-
-This plugin fixes it. Cmd+A selects your prompt. Just your prompt.
-
-✅ Tested on a Mac, in **Ghostty**.
-
 ## Install
 
 Paste this into Claude Code:
@@ -15,6 +9,14 @@ Install https://github.com/nicknotknack/select-all-in-claude-code for me. Follow
 ```
 
 That's it. Your agent does the rest.
+
+<img src="https://raw.githubusercontent.com/nicknotknack/select-all-in-claude-code/media/demo.gif" width="640" alt="Pressing Cmd+A in Claude Code selects the whole prompt, then typing replaces it">
+
+**Cmd+A not working in Claude Code?** You typed 20 lines, you want to copy or delete them, and Command+A selects your whole terminal instead. Pain.
+
+This plugin fixes it. Cmd+A selects your prompt. Just your prompt.
+
+✅ Tested on a Mac, in **Ghostty**.
 
 ## What you get
 
