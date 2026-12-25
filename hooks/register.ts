@@ -41,11 +41,57 @@ async function clear($: Engine) {
   await $.prompt.fill({ text: '', mode: 'replace' })
 }
 
+const LINK = /\[([^\]]+)\]\(((?:[^()\s]|\([^()\s]*\))+)\)/g
+const BULLET = /^(?:[⏺●•◦▎-]|\w{1,3}\.)\s+/
+
+// One line of a reply as the screen shows it, and where its links sit in it.
+function show(line: string) {
+  const links: { start: number; end: number; url: string }[] = []
+  let shift = 0
+  const text = line.replace(/\*\*|`/g, '').replace(LINK, (all: string, label: string, url: string, at: number) => {
+    const start = at - shift
+    shift += all.length - label.length
+    if (label !== url) links.push({ start, end: start + label.length, url })
+    return label
+  })
+  return { text, links }
+}
+
+// The screen shows only a link's label. The address is in the reply's Markdown,
+// so each selected line is looked up there, newest reply first.
+async function withLinks($: Engine, text: string) {
+  const messages = await $.session.messages({ last: 400 })
+  if ('deny' in messages) return text
+  const lines = messages
+    .filter(m => m.role === 'assistant')
+    .reverse()
+    .flatMap(m => m.text.split('\n').map(show))
+  if (!lines.some(l => l.links.length)) return text
+  return text
+    .split('\n')
+    .map(line => {
+      const body = line.trim().replace(BULLET, '')
+      const source = body && lines.find(l => l.text.includes(body))
+      if (!source) return line
+      const from = source.text.indexOf(body)
+      let out = body
+      for (const { start, end, url } of [...source.links].reverse()) {
+        if (start < from || end > from + body.length) continue
+        out = `${out.slice(0, start - from)}[${source.text.slice(start, end)}](${url})${out.slice(end - from)}`
+      }
+      return line.replace(body, () => out)
+    })
+    .join('\n')
+}
+
 // Copies the selected draft, or else what the mouse selected, as Cmd+C did before.
 async function copy($: Engine) {
   const isDraft = selected !== ''
-  const text = isDraft ? selected : ((await $.ui.selection())?.text ?? '')
+  const mouse = isDraft ? undefined : await $.ui.selection()
+  let text = isDraft ? selected : (mouse?.text ?? '')
   if (!text) return false
+  // Tool output is copied as is: a file name there is not a link.
+  if (!isDraft && !mouse?.requestId?.startsWith('toolu_')) text = await withLinks($, text)
   const { isCopied } = await $.ui.copy({ text })
   if (!isCopied) $.ui.toast('Could not copy')
   else if (isDraft && text.includes('[Pasted text #'))

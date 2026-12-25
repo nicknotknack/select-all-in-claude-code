@@ -1,7 +1,7 @@
 {
   "name": "select-all",
   "displayName": "Select all in Claude Code",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Select all in Claude Code: Cmd+A selects your whole prompt, not the whole terminal. Then copy, cut, delete or replace it.",
   "author": {
     "name": "nicknotknack"

@@ -42,6 +42,9 @@ No. That's the trade.
 **Does it copy pasted blocks like `[Pasted text #1]`?**
 Only the label, not the text inside.
 
+**Does it copy links from Claude's replies?**
+Yes. Select a reply with the mouse and press Cmd+C: links are copied as Markdown, `[name](address)`, not just the name. Links inside tables may be copied without the address.
+
 **Does it work in kitty, WezTerm or iTerm2?**
 It should, but nobody has tested it yet. Tried it? Open an issue and tell us.
 
