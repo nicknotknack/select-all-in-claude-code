@@ -18,13 +18,16 @@ const hush = () => {
   quietUntil = Date.now() + 500
 }
 
+// One quiet line by the prompt: no box, no movement.
+const say = ($: Engine, text: string, timeoutMs = 1500) =>
+  $.ui.toast(text, { place: 'bar', key: 'select-all', timeoutMs })
+
 async function select($: Engine) {
   const { text } = await $.prompt.read()
   if (!text) {
     if (!removed) return
     await $.prompt.fill({ text: removed })
     removed = ''
-    $.ui.toast('Prompt restored')
     return
   }
   const { isPainted } = await $.prompt.paint({
@@ -116,10 +119,10 @@ async function copy($: Engine) {
   // Tool output is copied as is: a file name there is not a link.
   if (!isDraft && !mouse?.requestId?.startsWith('toolu_')) text = await withLinks($, text)
   const { isCopied } = await $.ui.copy({ text })
-  if (!isCopied) $.ui.toast('Could not copy')
+  if (!isCopied) say($, 'Could not copy')
   else if (isDraft && selected.match(LABEL)?.some(label => !pasted.has(label)))
-    $.ui.toast('Copied, but without what is inside [Pasted text]')
-  else $.ui.toast('Copied')
+    say($, 'Copied, but without what is inside [Pasted text]', 4000)
+  else say($, 'Copied')
   return isCopied
 }
 
