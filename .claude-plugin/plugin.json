@@ -1,17 +1,19 @@
 {
   "name": "select-all",
   "displayName": "Select all in Claude Code",
-  "version": "1.2.1",
-  "description": "Select all in Claude Code: Cmd+A selects your whole prompt, not the whole terminal. Then copy, cut, delete or replace it.",
+  "version": "1.3.0",
+  "description": "Select all in Claude Code: Cmd+A selects your whole prompt, not the whole terminal. Shift+arrows select a part. Then copy, cut, delete or replace it.",
   "author": {
     "name": "nicknotknack"
   },
   "homepage": "https://github.com/nicknotknack/select-all-in-claude-code",
   "repository": "https://github.com/nicknotknack/select-all-in-claude-code",
   "license": "MIT",
+  "icon": "./.claude-plugin/icon.png",
   "keywords": [
     "select-all",
     "select-all-prompt",
+    "shift-arrow-selection",
     "cmd-a",
     "command-a",
     "ctrl-a",

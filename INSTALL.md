@@ -51,7 +51,7 @@ The terminal must pass Cmd+A to Claude Code instead of using it itself.
 - `~/.config/ghostty/config.ghostty`
 - `~/.config/ghostty/config`
 
-Remove any `select_all` binding for `super+a` or `super+key_a`, and any `copy_to_clipboard` binding for `super+c` or `super+key_c`. Then add:
+Skip the lines that are already there. Remove any `select_all` binding for `super+a` or `super+key_a`, and any `copy_to_clipboard` binding for `super+c` or `super+key_c`. Then add:
 
 ```
 keybind = super+a=unbind
@@ -62,6 +62,8 @@ keybind = performable:super+key_c=copy_to_clipboard:mixed
 
 `performable:` keeps normal Cmd+C working when text is selected with the mouse.
 
+Shift+arrows need nothing: Ghostty passes them on by default. If the user has their own `shift+arrow_…` bindings, tell them those keys will not select in the prompt.
+
 Check it with `/Applications/Ghostty.app/Contents/MacOS/ghostty +validate-config`.
 
 **Other terminals** (not tested). The terminal must support the Kitty keyboard protocol, with the protocol turned on. Free Cmd+A, and let Cmd+C through when the terminal has nothing selected. Look up how in that terminal's docs. If it cannot be done, say so.
@@ -70,7 +72,7 @@ Check it with `/Applications/Ghostty.app/Contents/MacOS/ghostty +validate-config
 
 1. Reload the terminal config (Ghostty: `Cmd+Shift+,`).
 2. Restart Claude Code, or run `/reload-plugins` in open sessions.
-3. Type something and press Cmd+A.
+3. Type something and press Cmd+A, then Shift+Left.
 
 ## Uninstall
 

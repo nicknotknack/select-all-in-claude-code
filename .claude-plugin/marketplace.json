@@ -10,7 +10,7 @@
     {
       "name": "select-all",
       "source": "./",
-      "description": "Select all in Claude Code: Cmd+A selects your whole prompt, not the whole terminal. Then copy, cut, delete or replace it."
+      "description": "Select all in Claude Code: Cmd+A selects your whole prompt, not the whole terminal. Shift+arrows select a part. Then copy, cut, delete or replace it."
     }
   ]
 }
