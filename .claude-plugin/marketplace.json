@@ -1,0 +1,12 @@
+{
+  "name": "select-all-in-claude-code",
+  "owner": { "name": "nicknotknack" },
+  "metadata": { "description": "Cmd+A for the Claude Code prompt." },
+  "plugins": [
+    {
+      "name": "select-all-in-claude-code",
+      "source": "./",
+      "description": "Cmd+A in the Claude Code prompt: select everything you typed, then copy, cut, delete or replace it."
+    }
+  ]
+}

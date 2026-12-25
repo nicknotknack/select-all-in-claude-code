@@ -1,0 +1,11 @@
+{
+  "name": "select-all-in-claude-code",
+  "displayName": "Select all in Claude Code",
+  "version": "1.0.0",
+  "description": "Cmd+A in the Claude Code prompt: select everything you typed, then copy, cut, delete or replace it.",
+  "author": { "name": "nicknotknack" },
+  "homepage": "https://github.com/nicknotknack/select-all-in-claude-code",
+  "repository": "https://github.com/nicknotknack/select-all-in-claude-code",
+  "license": "MIT",
+  "keywords": ["select-all", "cmd-a", "prompt", "clipboard", "ghostty", "macos"]
+}
