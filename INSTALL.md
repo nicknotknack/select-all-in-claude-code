@@ -10,7 +10,7 @@ Requires macOS and Claude Code 2.1.358 or later, the version it was tested on (`
 
 ```sh
 claude plugin marketplace add nicknotknack/select-all-in-claude-code
-claude plugin install select-all-in-claude-code@select-all-in-claude-code
+claude plugin install select-all@select-all
 ```
 
 ## 2. Key bindings
@@ -74,7 +74,7 @@ Check it with `/Applications/Ghostty.app/Contents/MacOS/ghostty +validate-config
 
 ## Uninstall
 
-1. `claude plugin uninstall select-all-in-claude-code@select-all-in-claude-code`
-2. `claude plugin marketplace remove select-all-in-claude-code`
+1. `claude plugin uninstall select-all@select-all`
+2. `claude plugin marketplace remove select-all`
 3. Remove the `selall`, `selcopy` and `selcut` bindings from `~/.claude/keybindings.json`.
 4. Remove the four Ghostty lines from step 3.

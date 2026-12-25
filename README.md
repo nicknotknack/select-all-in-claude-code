@@ -1,10 +1,10 @@
-# Select all in Claude Code
+# Select all in Claude Code (Cmd+A for your prompt)
 
-**Cmd+A for the Claude Code prompt.** Finally.
+**Cmd+A not working in Claude Code?** You typed 20 lines, you want to copy or delete them, and Command+A selects your whole terminal instead. Pain.
 
-You typed 20 lines. You want to copy them. Cmd+A selects your whole terminal instead. Pain.
+This plugin fixes it. Cmd+A selects your prompt. Just your prompt.
 
-This fixes it.
+✅ Tested on a Mac, in **Ghostty**.
 
 ## Install
 
@@ -28,18 +28,34 @@ That's it. Your agent does the rest.
 | then `Esc` | never mind |
 | `Cmd+A` in an empty prompt | brings back the one you just deleted |
 
-## Good to know
+## FAQ
 
-- Tested in **Ghostty** on macOS. Should also work in kitty, WezTerm and iTerm2, but I haven't tried. Works for you? Open an issue and tell me.
-- Cmd+A stops selecting the whole terminal screen. That's the trade.
-- `[Pasted text #1]` copies as that label, not the text inside it.
-- One small file. No dependencies. Nothing leaves your computer.
-- The installer may warn that a hook "may rewrite every tool call". Claude Code says that when it can't check a plugin's code by itself. This one never touches tool calls: [read it](hooks/register.ts).
+**Why does Cmd+A select the whole terminal in Claude Code?**
+Ghostty takes the shortcut before Claude Code sees it, and Claude Code has no select all of its own. This adds one.
+
+**What about Ctrl+A?**
+In Claude Code, Ctrl+A jumps to the start of the line. This plugin leaves it alone and uses Cmd+A.
+
+**Can I still select the whole terminal screen with Cmd+A?**
+No. That's the trade.
+
+**Does it copy pasted blocks like `[Pasted text #1]`?**
+Only the label, not the text inside.
+
+**Does it work in kitty, WezTerm or iTerm2?**
+It should, but nobody has tested it yet. Tried it? Open an issue and tell us.
+
+**What does it install?**
+One small file. No dependencies. Nothing leaves your computer.
+
+## Contributing
+
+Want to make this tool better? We appreciate any pull request. Bugs and ideas go to [issues](https://github.com/nicknotknack/select-all-in-claude-code/issues).
 
 ## Uninstall
 
 ```
-Uninstall select-all-in-claude-code. Follow INSTALL.md in https://github.com/nicknotknack/select-all-in-claude-code
+Uninstall the select-all plugin. Follow INSTALL.md in https://github.com/nicknotknack/select-all-in-claude-code
 ```
 
 MIT
